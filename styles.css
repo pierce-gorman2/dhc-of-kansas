@@ -242,6 +242,10 @@ a {
   overflow: visible;
 }
 
+.hero-script-svg-mobile {
+  display: none;
+}
+
 .hero-script-svg text {
   font-family: "Bodoni Moda", "Cormorant Garamond", serif;
   font-style: italic;
@@ -1346,6 +1350,19 @@ h3 {
     stroke-width: 0.9;
   }
 
+  .hero-script-svg:not(.hero-script-svg-mobile) {
+    display: none;
+  }
+
+  .hero-script-svg-mobile {
+    display: block;
+  }
+
+  .hero-script-svg-mobile text {
+    font-size: 100px;
+    stroke-width: 1.4;
+  }
+
   .city-heading {
     align-items: start;
     flex-direction: column;
@@ -1360,5 +1377,10 @@ h3 {
   .hero-script-svg text {
     font-size: 47px;
     stroke-width: 0.8;
+  }
+
+  .hero-script-svg-mobile text {
+    font-size: 100px;
+    stroke-width: 1.4;
   }
 }
