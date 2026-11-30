@@ -415,6 +415,123 @@ h3 {
   line-height: 1.65;
 }
 
+.about-stat-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(241, 244, 247, 0.94));
+}
+
+.about-stat {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.8rem 1.5rem;
+}
+
+.about-stat + .about-stat {
+  border-left: 1px solid var(--line);
+}
+
+.about-stat-number {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(3.2rem, 6vw, 4.6rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--primary);
+}
+
+.about-stat-label {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #516274;
+}
+
+.about-story-grid {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.35fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.about-story-label {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 0.6rem;
+}
+
+.about-story-label .section-tag {
+  margin: 0;
+  color: #516274;
+}
+
+.about-story-rule {
+  display: block;
+  width: 56px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.about-story-copy {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.about-story-copy .lede-copy {
+  color: var(--text);
+}
+
+.about-values-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.about-pillar-card {
+  align-content: start;
+  gap: 0.2rem;
+  padding: 2rem;
+  min-height: 220px;
+}
+
+.about-pillar-card .chip {
+  justify-self: start;
+}
+
+.about-pillar-card h2 {
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.about-closing {
+  text-align: center;
+}
+
+.about-closing-copy {
+  margin: 0 auto;
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+}
+
+.about-closing-copy h2 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  text-wrap: balance;
+}
+
+.about-closing-copy p {
+  max-width: 720px;
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
 .card-grid,
 .city-group-grid {
   display: grid;
@@ -1166,6 +1283,7 @@ h3 {
   .page-layout,
   .about-hero-grid,
   .about-values-grid,
+  .about-story-grid,
   .partner-form-grid,
   .city-group-grid,
   .community-link-grid,
