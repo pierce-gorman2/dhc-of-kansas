@@ -745,6 +745,168 @@ h3 {
   color: var(--muted);
 }
 
+.eom-location-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+
+.eom-location-card {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  min-height: 190px;
+  padding: 1.6rem;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.97);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.eom-location-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.2);
+}
+
+.eom-location-card .chip {
+  justify-self: start;
+  margin: 0;
+}
+
+.eom-location-card h2 {
+  margin: 0.4rem 0 0;
+  font-size: clamp(2rem, 3vw, 2.5rem);
+}
+
+.eom-location-arrow {
+  margin-top: auto;
+  padding-top: 0.8rem;
+  color: #516274;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.eom-entries {
+  display: grid;
+  gap: 3rem;
+}
+
+.eom-entry {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.eom-entry-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.eom-entry-heading h2 {
+  margin: 0;
+}
+
+.eom-entry-heading .chip {
+  margin: 0;
+}
+
+.eom-entry-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.eom-entry-main {
+  display: grid;
+  gap: 1rem;
+}
+
+.eom-photo,
+.eom-video {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: #1d2025;
+}
+
+.eom-photo {
+  aspect-ratio: 4 / 5;
+}
+
+.eom-video {
+  aspect-ratio: 16 / 9;
+}
+
+.eom-photo img,
+.eom-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.eom-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(142, 160, 179, 0.3), transparent 50%),
+    linear-gradient(180deg, #2a2e35 0%, #181a1f 100%);
+}
+
+.eom-placeholder-label {
+  padding: 0.45rem 0.9rem;
+  border: 1px dashed rgba(255, 248, 241, 0.3);
+  border-radius: 999px;
+  color: rgba(255, 248, 241, 0.65);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.eom-play {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 248, 241, 0.7);
+  position: relative;
+}
+
+.eom-play::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-35%, -50%);
+  border-style: solid;
+  border-width: 11px 0 11px 18px;
+  border-color: transparent transparent transparent rgba(255, 248, 241, 0.85);
+}
+
+.eom-entry-copy h3 {
+  margin: 0 0 0.2rem;
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  color: var(--text);
+}
+
+.eom-entry-copy p {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #516274;
+}
+
 .card-grid,
 .city-group-grid {
   display: grid;
@@ -1713,5 +1875,90 @@ h3 {
 
   .team-location-heading .city-link {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .eom-location-grid {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .eom-location-card {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 1rem;
+    row-gap: 0.3rem;
+    padding: 0.95rem 1.2rem;
+  }
+
+  .eom-location-card .chip {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 24px;
+    font-size: 0.68rem;
+  }
+
+  .eom-location-card h2 {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+    font-size: 1.7rem;
+  }
+
+  .eom-location-arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+    padding: 0;
+    font-size: 0;
+    letter-spacing: 0;
+  }
+
+  .eom-location-arrow span {
+    font-size: 1.4rem;
+  }
+
+  .eom-entry-grid {
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 0.8rem;
+  }
+
+  .eom-entry-main {
+    display: contents;
+  }
+
+  .eom-photo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .eom-video {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: stretch;
+    aspect-ratio: auto;
+  }
+
+  .eom-entry-copy {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .eom-placeholder-label {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+
+  .eom-play {
+    width: 46px;
+    height: 46px;
+  }
+
+  .eom-play::after {
+    border-width: 8px 0 8px 13px;
   }
 }

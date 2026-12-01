@@ -12,6 +12,8 @@ This is a public-facing static site for a Dave's Hot Chicken franchise company o
 - `index.html` -> home page
 - `about.html` -> about page
 - `team.html` -> Our Team page (GMs and AGMs by location)
+- `eom.html` -> Employee of the Month landing page (pick a location)
+- `eom-<location>.html` -> Employee of the Month winners for each location
 - `locations.html` -> grouped locations overview page
 - `wichita.html` -> Wichita location page
 - `manhattan.html` -> Manhattan location page
