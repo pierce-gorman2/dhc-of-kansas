@@ -1908,3 +1908,12 @@ h3 {
   }
 
 }
+
+.city-panel > .city-link {
+  align-self: end;
+}
+
+.eom-empty {
+  padding: 1.2rem;
+  text-align: center;
+}
