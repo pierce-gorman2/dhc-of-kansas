@@ -77,7 +77,7 @@ Vimeo now calls this **Embed only** (it used to be "Hide from Vimeo"). It means 
 | Vimeo | Depends on your plan | See above |
 
 - **Expected Cloudflare cost: $0.**
-- Cloudflare may ask for a payment card to turn on R2. You are only charged above 10 GB, at about 1.5 cents per extra GB each month.
+- Cloudflare may ask for a payment card to turn on R2. You are only charged above 10 GB, at about 2 cents per extra GB each month (1.5 cents until March 15, 2027).
 - If the free daily requests ran out, these pages would stop until the next day. You would not be billed.
 
 ## Backups
