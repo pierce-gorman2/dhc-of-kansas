@@ -3,7 +3,6 @@
 import { pbkdf2Sync, randomBytes, createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { createInterface } from 'node:readline';
 
 const PROJECT = 'dhc-of-kansas';
 const MIN = 16;
@@ -15,19 +14,41 @@ export function hashPassword(password, salt = randomBytes(16), iterations = ITER
   return `v1.${iterations}.${salt.toString('hex')}.${createHash('sha256').update(proof).digest('hex')}`;
 }
 
+/** Asks for a password, showing a dot for each character typed. */
 function askHidden(question) {
+  const { stdin, stdout } = process;
+  if (!stdin.isTTY) throw new Error('Run this in a Terminal window.');
   return new Promise((resolve) => {
-    const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: true });
-    process.stdout.write(question);
-    rl._writeToOutput = () => {}; // don't show what is typed
-    rl.question('', (answer) => { rl.close(); process.stdout.write('\n'); resolve(answer); });
+    let typed = [];
+    stdout.write(question);
+    stdin.setRawMode(true);
+    stdin.setEncoding('utf8');
+    stdin.resume();
+    const onData = (chunk) => {
+      // Skip arrow keys and other special keys.
+      for (const ch of chunk.replace(/\x1b(\[[0-9;]*[A-Za-z~]|O.)?/g, '')) {
+        if (ch === '\x03') { stdin.setRawMode(false); stdout.write('\nStopped. Nothing was changed.\n'); process.exit(1); }
+        if (ch === '\r' || ch === '\n') {
+          stdin.off('data', onData);
+          stdin.setRawMode(false);
+          stdin.pause();
+          stdout.write('\n');
+          resolve(typed.join(''));
+          return;
+        }
+        if (ch === '\x7f' || ch === '\b') { if (typed.length) { typed.pop(); stdout.write('\b \b'); } }
+        else if (ch === '\x15') { stdout.write('\b \b'.repeat(typed.length)); typed = []; }
+        else if (ch >= ' ') { typed.push(ch); stdout.write('•'); }
+      }
+    };
+    stdin.on('data', onData);
   });
 }
 
 async function main() {
   const role = process.argv[2];
   if (!NAMES[role]) { console.error('Say which one: node shops/set-password.js admin   (or: team)'); process.exit(1); }
-  console.log(`\nSetting the ${role} password. Nothing shows while you type.\nUse at least ${MIN} characters. Five or more random words works well.\n`);
+  console.log(`\nSetting the ${role} password. Type it below and press Return.\nYou will see a dot for each character. Use at least ${MIN} characters;\nfour or five random words works well.\n`);
   const password = (await askHidden('New password: ')).trim();
   if (password.length < MIN) { console.error(`Too short: ${password.length} characters. Nothing was changed.`); process.exit(1); }
   if ((await askHidden('Type it again: ')).trim() !== password) { console.error('Those did not match. Nothing was changed.'); process.exit(1); }

@@ -33,7 +33,7 @@ node shops/set-password.js admin
 node shops/set-password.js team
 ```
 
-Type the new password twice. Nothing shows while you type. It must be at least 16 characters; five or more random words is a good choice. The admin and team passwords must be different.
+Type the new password twice. You will see a dot for each character. It must be at least 16 characters; five or more random words is a good choice. The admin and team passwords must be different.
 
 Then make it take effect: in Cloudflare, open **Workers & Pages > dhc-of-kansas > Deployments**, find the newest production deployment, and choose **Retry deployment**. When it finishes, everyone who used the old password is logged out.
 
