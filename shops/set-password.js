@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const PROJECT = 'dhc-of-kansas';
-const MIN = 16;
+const MIN = 8;
 const ITERATIONS = 600_000;
 const NAMES = { admin: 'SHOPS_ADMIN_HASH', team: 'SHOPS_TEAM_HASH' };
 
@@ -48,7 +48,7 @@ function askHidden(question) {
 async function main() {
   const role = process.argv[2];
   if (!NAMES[role]) { console.error('Say which one: node shops/set-password.js admin   (or: team)'); process.exit(1); }
-  console.log(`\nSetting the ${role} password. Type it below and press Return.\nYou will see a dot for each character. Use at least ${MIN} characters;\nfour or five random words works well.\n`);
+  console.log(`\nSetting the ${role} password. Type it below and press Return.\nYou will see a dot for each character. Use at least ${MIN} characters.\nLonger is safer: a few random words is easy to remember.\n`);
   const password = (await askHidden('New password: ')).trim();
   if (password.length < MIN) { console.error(`Too short: ${password.length} characters. Nothing was changed.`); process.exit(1); }
   if ((await askHidden('Type it again: ')).trim() !== password) { console.error('Those did not match. Nothing was changed.'); process.exit(1); }
