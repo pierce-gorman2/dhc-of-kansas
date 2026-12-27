@@ -21,3 +21,4 @@ This is a public-facing static site for a Dave's Hot Chicken franchise company o
 - `topeka.html` -> Topeka location page
 - `styles.css` -> styling
 - `script.js` -> mobile menu and reveal effects
+- `shops/` -> private mystery shop scoreboard (see `shops/README.md`)
