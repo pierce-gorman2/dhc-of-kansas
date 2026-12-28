@@ -88,7 +88,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .journey-steps button:hover { background: var(--paper); }
 .journey-steps button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
 .journey-steps .journey-replay { border-color: transparent; padding-inline: 0.6rem; color: var(--red-dark); text-decoration: underline; text-underline-offset: 0.2em; }
-.journey-text { min-height: 3.2em; }
+.journey-text { min-height: 5.2em; }
 .landscape img { width: 100%; border-radius: 10px; }
 .stack { display: grid; gap: 3.5rem; }
 .empty { padding: 1.6rem; border: 1px dashed #a3968a; border-radius: 10px; color: var(--muted); }
@@ -218,6 +218,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
   .portrait { justify-self: end; }
   .journey-split { grid-template-columns: 1.25fr 1fr; }
   .stop text { font-size: 27px; }
+  .journey-text { min-height: 3.4em; }
   .store-grid { grid-template-columns: repeat(6, 1fr); } .store-card { grid-column: span 2; } .store-card:nth-child(-n + 2) { grid-column: span 3; }
   .owners, .people { grid-template-columns: repeat(3, 1fr); }
   .timeline { grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); overflow-x: auto; padding: 8px 0 0.5rem; }
