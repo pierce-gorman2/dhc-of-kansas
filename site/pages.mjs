@@ -1,4 +1,5 @@
 // Every page on the site. Words live here; stores, team, winners and form options live in data/.
+import { journeyMap } from './usa-map.mjs';
 import {
   badge, careersLink, directionsUrl, eom, esc, eventAttrs, fill, fullAddress, locationCard, locationUrl, locations, mapsUrl,
   orFill, organization, partner, partnerLink, partnerUrl, photo, restaurant, site, team, wrap,
@@ -41,8 +42,8 @@ function home() {
 </section>
 
 <section class="band soft">
-  <div class="wrap split">
-    <div class="portrait">${photo('pierce-gorman', 'Pierce Gorman, Owner/Operator, with his family', { sizes: '(min-width: 900px) 420px, 92vw' })}</div>
+  <div class="wrap split journey-split">
+    ${journeyMap()}
     <div>
       <h2>Three generations in the family business</h2>
       <p class="lede">It started when our grandparents moved from Michigan to San Antonio with four kids to open a Little Caesars. Our family has been in franchising for more than 40 years, and faith still leads the way.</p>

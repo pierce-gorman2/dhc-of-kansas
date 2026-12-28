@@ -53,6 +53,61 @@
     document.addEventListener('click', (e) => { if (!e.target.closest('.site-top')) set(false); });
   }
 
+  // ---------------------------------------------------------------- Family journey map on the home page
+  const journey = $('[data-journey]');
+  if (journey) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stops = $$('.stop', journey);
+    const legs = $$('.leg', journey).map((g) => ({ g, line: $('.leg-line', g), head: $('.leg-head', g) }));
+    const buttons = $$('button[data-text]', journey);
+    let run = 0; // a new tap cancels whatever is still playing
+    const draw = ({ g, line, head }, part) => {
+      const length = line.getTotalLength();
+      const tip = length * part;
+      const a = line.getPointAtLength(Math.max(tip - 2, 0));
+      const b = line.getPointAtLength(Math.max(tip, 2));
+      g.style.visibility = part ? 'visible' : 'hidden';
+      line.style.strokeDasharray = `${Math.max(tip - 14, 0)} ${length * 2}`;
+      head.setAttribute('transform', `translate(${b.x} ${b.y}) rotate(${(Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI})`);
+    };
+    const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+    const travel = (leg, ms, mine) => new Promise((done) => {
+      const start = performance.now();
+      const frame = (now) => {
+        if (mine !== run) return done();
+        const t = Math.min(Math.max((now - start) / ms, 0), 1);
+        draw(leg, t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2);
+        return t < 1 ? requestAnimationFrame(frame) : done();
+      };
+      requestAnimationFrame(frame);
+    });
+    const arrive = (n) => {
+      stops[n].classList.add('on');
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+      $('.journey-text', journey).textContent = buttons[n].dataset.text;
+    };
+    // Everything before the stop is already drawn, then the arrow moves to it.
+    const go = async (n, mine) => {
+      stops.forEach((s, i) => s.classList.toggle('on', i < n));
+      legs.forEach((leg, i) => draw(leg, i < n - 1 ? 1 : 0));
+      if (n) { if (still) draw(legs[n - 1], 1); else await travel(legs[n - 1], n === 1 ? 1300 : 900, mine); }
+      if (mine === run) arrive(n);
+    };
+    const play = async () => {
+      const mine = ++run;
+      for (let n = 0; n < stops.length && mine === run; n++) { await go(n, mine); await wait(600); }
+    };
+    buttons.forEach((b, n) => b.addEventListener('click', () => go(n, ++run)));
+    $('[data-replay]', journey).addEventListener('click', play);
+    if (still) $('[data-replay]', journey).hidden = true;
+    else if ('IntersectionObserver' in window) {
+      stops.forEach((s) => s.classList.remove('on'));
+      legs.forEach((leg) => draw(leg, 0));
+      const seen = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { seen.disconnect(); if (!run) play(); } }, { threshold: 0.5 });
+      seen.observe($('svg', journey));
+    }
+  }
+
   // ---------------------------------------------------------------- Forms
   const form = $('form[data-form]');
   if (!form) return;
