@@ -43,3 +43,9 @@ if (site.show_placeholders && !process.env.OUT) {
   writeFileSync(at('PLACEHOLDERS.md'), `# Still needed\n\nMade by \`node build.mjs\`. Items disappear as you fill them in.\n\n## Shown on the site\n\n${[...placeholders].map(([what, where]) => `- [ ] ${what} (${[...where].length > 5 ? 'every page' : [...where].join(', ')})`).join('\n')}\n\n## Behind the scenes\n\n${extra.map(([what, where]) => `- [ ] ${what} (${where})`).join('\n')}\n`);
 }
 console.log(`Built ${pages.length} pages. ${site.show_placeholders ? `${placeholders.size} placeholders showing (see PLACEHOLDERS.md).` : 'Placeholders are hidden.'}`);
+
+// The form endpoints read the same data files. Cloudflare's build tool cannot import JSON the way Node does, so it gets a copy.
+if (!process.env.OUT) {
+  const copy = { locations: 'locations', partner: 'partner-types', site: 'site' };
+  writeFileSync(at('server/data.mjs'), `// Written by build.mjs from site/data/. Do not edit.\n${Object.entries(copy).map(([name, file]) => `export const ${name} = ${JSON.stringify(JSON.parse(readFileSync(at(`site/data/${file}.json`), 'utf8')), null, 1)};\n`).join('')}`);
+}

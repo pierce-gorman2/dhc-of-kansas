@@ -1,7 +1,5 @@
 // Receives the partner and contact forms: check, save to the database, then send to Google.
-import locations from '../site/data/locations.json' with { type: 'json' };
-import partner from '../site/data/partner-types.json' with { type: 'json' };
-import site from '../site/data/site.json' with { type: 'json' };
+import { locations, partner, site } from './data.mjs'; // written by build.mjs
 
 export const CONTACT_TOPICS = ['General question', 'Guest feedback', 'Media inquiry', 'Vendor', 'Other'];
 const SOURCE = ['page_url', 'landing_page', 'referrer', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid'];

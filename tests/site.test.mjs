@@ -5,6 +5,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, statSync } from 'no
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { CONTACT_TOPICS } from '../server/leads.mjs';
+import * as data from '../server/data.mjs';
 import { CONTACT_TOPICS as SHOWN_TOPICS } from '../site/pages.mjs';
 
 const root = new URL('../', import.meta.url).pathname.replaceAll('%20', ' ');
@@ -61,3 +62,7 @@ test('robots and sitemap', () => {
 });
 
 test('contact topics match between the page and the server', () => assert.deepEqual(CONTACT_TOPICS, SHOWN_TOPICS));
+
+test('the form endpoints use the current data files (run node build.mjs if this fails)', () => {
+  for (const [name, file] of [['locations', 'locations'], ['partner', 'partner-types'], ['site', 'site']]) assert.deepEqual(data[name], JSON.parse(readFileSync(join(root, `site/data/${file}.json`), 'utf8')), file);
+});

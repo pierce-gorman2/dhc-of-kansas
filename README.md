@@ -19,7 +19,7 @@ node build.mjs
 node --test tests/*.test.mjs shops/tests/*.test.js
 ```
 
-4. Commit and push, including the `dist/` folder. Cloudflare publishes `dist/`. Pushing to `main` updates the live site; any other branch gets a private preview link.
+4. Commit and push everything, including `dist/` and `server/data.mjs`. Cloudflare publishes `dist/`. Pushing to `main` updates the live site; any other branch gets a private preview link.
 
 Never edit files in `dist/` by hand. They are replaced on every build.
 
