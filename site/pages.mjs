@@ -86,8 +86,8 @@ function home() {
 // ---------------------------------------------------------------- Our Story
 function story() {
   const steps = [
-    ['', 'year the first Little Caesars opened', 'Lee and Kathy Hotchkiss move from Michigan to San Antonio with four kids to open a Little Caesars.'],
-    ['', 'year Jason and John started', 'Jason and John Hotchkiss begin in the restaurant industry as teenagers.'],
+    ['1984', 'year the first Little Caesars opened', 'Lee and Kathy Hotchkiss move from Michigan to San Antonio with four kids to open a Little Caesars.'],
+    ['1984', 'year Jason and John started', 'Jason and John Hotchkiss begin in the restaurant industry as teenagers.'],
     ['2021', '', "Paul Gorman joins the group to help drive growth with Dave's Hot Chicken."],
     ['2025', '', 'Pierce Gorman moves to Kansas to develop and operate the DHC of Kansas restaurants.'],
     ['', 'East Wichita opening date', 'East Wichita opens at 2692 N Greenwich Rd.'],
