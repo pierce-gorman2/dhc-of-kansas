@@ -5,8 +5,8 @@ const BORDERS = 'M646,489L642,455L642,444L643,413L644,386L642,384L642,384L666,38
 
 // Dots sit on the real spots. Michigan and Kansas use the Lower Peninsula and Wichita. bend is where each arrow curves toward.
 const STOPS = [
-  { name: 'Michigan', at: [685, 189], label: [708, 172, 'start'], text: 'Our grandparents set out from Michigan with four kids.' },
-  { name: 'San Antonio', at: [449, 516], bend: [668, 430], label: [474, 548, 'start'], text: 'In San Antonio, Texas, they opened a Little Caesars.' },
+  { name: 'Michigan', at: [685, 189], label: [708, 172, 'start'], text: 'Lee and Kathy Hotchkiss set out from Michigan with four kids.' },
+  { name: 'San Antonio', at: [449, 516], bend: [668, 430], label: [474, 548, 'start'], text: 'In San Antonio, Texas, they opened 43 Little Caesars.' },
   { name: 'Kansas', at: [474, 328], bend: [372, 420], label: [474, 294, 'middle'], text: 'In 2025, Pierce moved to Kansas to develop and operate our restaurants.' },
 ];
 

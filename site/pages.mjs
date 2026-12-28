@@ -46,7 +46,7 @@ function home() {
     ${journeyMap()}
     <div>
       <h2>Three generations in the family business</h2>
-      <p class="lede">It started when our grandparents moved from Michigan to San Antonio with four kids to open a Little Caesars. Our family has been in franchising for more than 40 years, and faith still leads the way.</p>
+      <p class="lede">It started when Lee and Kathy Hotchkiss moved from Michigan to San Antonio with four kids and opened 43 Little Caesars. Our family has been in franchising for more than 40 years, and faith still leads the way.</p>
       <dl class="stats"><div><dt>Years in franchising</dt><dd>40+</dd></div><div><dt>Generations</dt><dd>3</dd></div></dl>
       <a class="btn quiet" href="/our-story">Read our story</a>
     </div>
