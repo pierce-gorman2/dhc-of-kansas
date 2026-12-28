@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /shops
+Disallow: /api/
+
+Sitemap: https://dhcofkansas.com/sitemap.xml

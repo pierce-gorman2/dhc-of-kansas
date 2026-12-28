@@ -1,0 +1,12 @@
+/road-to-1 /roadto1/ 301
+/road-to-1/* /roadto1/:splat 301
+/about /our-story 301
+/about.html /our-story 301
+/wichita /locations/wichita-greenwich 301
+/wichita.html /locations/wichita-greenwich 301
+/manhattan /locations/manhattan-leavenworth 301
+/manhattan.html /locations/manhattan-leavenworth 301
+/lawrence /locations/lawrence 301
+/lawrence.html /locations/lawrence 301
+/topeka /locations/topeka 301
+/topeka.html /locations/topeka 301

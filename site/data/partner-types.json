@@ -1,0 +1,85 @@
+{
+  "contact_methods": ["Email", "Phone call", "Text message"],
+  "types": [
+    {
+      "id": "fundraiser", "label": "Fundraiser / Spirit Night", "short": "Fundraisers & Spirit Nights",
+      "blurb": "Raise money for a school, team, church or nonprofit.",
+      "details_needed": "how fundraisers work, lead time and the share given back",
+      "fields": [
+        { "name": "organization_type", "label": "Organization type", "type": "select", "required": true, "options": ["K-12 school", "College", "Youth sports", "Church", "Nonprofit", "Other"] },
+        { "name": "preferred_date", "label": "Preferred date", "type": "date" },
+        { "name": "backup_date", "label": "Backup date", "type": "date" },
+        { "name": "estimated_supporters", "label": "Estimated supporters", "type": "number" },
+        { "name": "fundraiser_format", "label": "Fundraiser format", "type": "select", "options": [], "options_needed": "fundraiser formats offered" },
+        { "name": "notes", "label": "Anything else we should know?", "type": "textarea" }
+      ]
+    },
+    {
+      "id": "catering", "label": "Catering & Large Orders", "short": "Catering",
+      "blurb": "Feed an office, a team or a big event.",
+      "details_needed": "catering minimums, lead time and delivery area",
+      "fields": [
+        { "name": "event_date", "label": "Event date", "type": "date", "required": true },
+        { "name": "event_time", "label": "Event time", "type": "time" },
+        { "name": "headcount", "label": "Headcount", "type": "number", "required": true },
+        { "name": "fulfillment", "label": "Pickup or delivery", "type": "select", "options": ["Pickup", "Delivery"] },
+        { "name": "delivery_address", "label": "Delivery address", "type": "text" },
+        { "name": "budget_range", "label": "Budget range", "type": "text" },
+        { "name": "dietary_notes", "label": "Spice or dietary notes", "type": "text" },
+        { "name": "notes", "label": "Anything else we should know?", "type": "textarea" }
+      ]
+    },
+    {
+      "id": "sponsorship", "label": "Community / School / Athletics / NIL Sponsorship or Donation", "short": "Sponsorships & Donations",
+      "blurb": "Schools, athletics, NIL athletes, nonprofits and community events.",
+      "details_needed": "what you sponsor or donate, and lead time",
+      "org_label": "Organization, athlete or team name",
+      "fields": [
+        { "name": "sponsorship_for", "label": "This is for a", "type": "select", "required": true, "options": ["School", "Athletics program", "NIL athlete", "Nonprofit", "Community event"] },
+        { "name": "request_type", "label": "Request", "type": "select", "required": true, "options": ["Sponsorship", "Donation", "Gift cards", "Appearance", "Other"] },
+        { "name": "event_date", "label": "Event date", "type": "date" },
+        { "name": "expected_attendance", "label": "Expected attendance", "type": "number" },
+        { "name": "recognition_offered", "label": "Recognition offered", "type": "text" },
+        { "name": "notes", "label": "Anything else we should know?", "type": "textarea" }
+      ]
+    },
+    {
+      "id": "real_estate", "label": "Real Estate & Site Opportunities", "short": "Real Estate",
+      "blurb": "Show us a site for a future Kansas restaurant.",
+      "details_needed": "site criteria you want to share publicly",
+      "name_label": "Broker or owner name", "org_label": "Company",
+      "fields": [
+        { "name": "property_address", "label": "Property address", "type": "text", "required": true },
+        { "name": "property_city", "label": "City", "type": "text", "required": true },
+        { "name": "site_type", "label": "Site type", "type": "select", "options": ["Endcap", "Freestanding", "Inline", "Land", "Other"] },
+        { "name": "square_footage", "label": "Square footage", "type": "number" },
+        { "name": "drive_thru", "label": "Drive-thru", "type": "select", "options": ["Yes", "No"] },
+        { "name": "availability_date", "label": "Available from", "type": "date" },
+        { "name": "listing_link", "label": "Listing link", "type": "url" },
+        { "name": "notes", "label": "Anything else we should know?", "type": "textarea" }
+      ]
+    },
+    {
+      "id": "creator", "label": "Local Creator / Brand Collab", "short": "Creators & Brands",
+      "blurb": "Make something together with a local store.",
+      "details_needed": "what you look for in a collab",
+      "org_label": "Brand or channel name",
+      "fields": [
+        { "name": "platforms_handles", "label": "Platforms and handles", "type": "text", "required": true },
+        { "name": "audience_location", "label": "Where is your audience?", "type": "text" },
+        { "name": "follower_count", "label": "Follower count", "type": "number" },
+        { "name": "collab_idea", "label": "Your idea", "type": "textarea", "required": true },
+        { "name": "proposed_dates", "label": "Proposed dates", "type": "text" },
+        { "name": "notes", "label": "Anything else we should know?", "type": "textarea" }
+      ]
+    },
+    {
+      "id": "other", "label": "Other / Media", "short": "Other & Media",
+      "blurb": "Media requests, or anything that doesn't fit above.",
+      "fields": [
+        { "name": "subject", "label": "Subject", "type": "text", "required": true },
+        { "name": "message", "label": "Message", "type": "textarea", "required": true }
+      ]
+    }
+  ]
+}

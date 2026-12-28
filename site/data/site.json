@@ -1,0 +1,25 @@
+{
+  "name": "DHC of Kansas",
+  "url": "https://dhcofkansas.com",
+  "linkedin": "https://www.linkedin.com/company/dhcofkansas",
+  "show_placeholders": true,
+  "gtm_id": "",
+  "turnstile_site_key": "",
+  "public_email": "",
+  "public_phone": "",
+  "response_time": "",
+  "fundraiser_platform_url": "",
+  "franchisor_disclaimer": "",
+  "routing": {
+    "default": ["pierce@lcpsa.net"],
+    "by_type": {
+      "real_estate": [],
+      "fundraiser": [],
+      "catering": [],
+      "sponsorship": [],
+      "creator": [],
+      "other": [],
+      "contact": []
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "counter": {
+    "widths": [
+      480,
+      960,
+      1598
+    ],
+    "ratio": 2.3922
+  },
+  "daves-history": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 1.7613
+  },
+  "dining-room": {
+    "widths": [
+      480,
+      960,
+      1232
+    ],
+    "ratio": 1.446
+  },
+  "east-wichita-day": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 1.3333
+  },
+  "east-wichita-night": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 1.3333
+  },
+  "eom-2026-11-consuelo-lopez": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 0.75
+  },
+  "manhattan": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 2.1416
+  },
+  "patio-dusk": {
+    "widths": [
+      480,
+      727
+    ],
+    "ratio": 1.0491
+  },
+  "pierce-gorman": {
+    "widths": [
+      480
+    ],
+    "ratio": 0.8
+  },
+  "spread": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.25
+  },
+  "tray": {
+    "widths": [
+      480,
+      960,
+      1192
+    ],
+    "ratio": 1.3304
+  }
+}
