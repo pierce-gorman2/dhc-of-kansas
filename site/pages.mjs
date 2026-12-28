@@ -90,7 +90,7 @@ function story() {
     ['1984', 'year Jason and John started', 'Jason and John Hotchkiss begin in the restaurant industry as teenagers.'],
     ['2021', '', "Paul Gorman joins the group to help drive growth with Dave's Hot Chicken."],
     ['2025', '', 'Pierce Gorman moves to Kansas to develop and operate the DHC of Kansas restaurants.'],
-    ['', 'East Wichita opening date', 'East Wichita opens at 2692 N Greenwich Rd.'],
+    ['2026', 'East Wichita opening date', 'East Wichita opens October 8 at 2692 N Greenwich Rd.'],
     ['2027', 'Manhattan opening timing', 'Manhattan opens at 214 Leavenworth St.'],
   ];
   const owner = (name, bio, img, title = '') => `<article class="owner">
