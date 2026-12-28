@@ -426,7 +426,7 @@ export const site = {
  "name": "DHC of Kansas",
  "url": "https://dhcofkansas.com",
  "linkedin": "https://www.linkedin.com/company/dhcofkansas",
- "show_placeholders": true,
+ "show_placeholders": false,
  "gtm_id": "",
  "turnstile_site_key": "",
  "public_email": "",

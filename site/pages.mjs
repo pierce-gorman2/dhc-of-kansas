@@ -90,7 +90,7 @@ function story() {
     ['2021', '', "Paul Gorman joins the group to help drive growth with Dave's Hot Chicken."],
     ['2025', '', 'Pierce Gorman moves to Kansas to develop and operate the DHC of Kansas restaurants.'],
     ['', 'East Wichita opening date', 'East Wichita opens at 2692 N Greenwich Rd.'],
-    ['', 'Manhattan opening timing', 'Manhattan, at 214 Leavenworth St.'],
+    ['2027', 'Manhattan opening timing', 'Manhattan opens at 214 Leavenworth St.'],
   ];
   const owner = (name, bio, img, title = '') => `<article class="owner">
   ${img || (site.show_placeholders ? `<div class="blank-photo">${fill(`photo of ${name.replace('&amp;', 'and')}`)}</div>` : '')}
@@ -309,7 +309,7 @@ function careers() {
   const path = site.show_placeholders ? `<section class="band dark"><div class="wrap"><h2>A path up</h2><ol class="path"><li>Team Member</li><li>Shift Lead</li><li>Assistant General Manager</li><li>General Manager</li><li>And beyond</li></ol><p>${fill('confirm the career path you want shown')}</p></div></section>` : '';
   const role = (l) => {
     const apply = l.apply_url ? `<a class="btn" href="${esc(l.apply_url)}" target="_blank" rel="noopener" ${eventAttrs('careers_click', { loc: l.id, at: 'apply' })}>Apply at ${esc(l.name)}</a>` : fill(`${l.name} Apply link (Indeed or Harri)`);
-    return `<li id="${l.id}"><div><h3>${esc(l.name)}</h3><p>${esc(fullAddress(l) || `${l.city}, Kansas`)}</p></div>${badge(l)}<div>${apply || '<span class="small">Applications open soon</span>'}</div></li>`;
+    return `<li id="${l.id}"><div><h3>${esc(l.name)}</h3><p>${esc(fullAddress(l) || `${l.city}, Kansas`)}</p></div>${badge(l)}<div>${apply || '<a class="text-link" href="/contact">Ask us about jobs</a>'}</div></li>`;
   };
   return `${head('Grow with us', 'Every restaurant we open is a place where team members can grow, take on leadership and build toward their own goals.')}
 <section class="band"><div class="wrap split">
@@ -317,7 +317,7 @@ function careers() {
   <div class="landscape">${photo('counter', "Front counter of a Dave's Hot Chicken with colorful murals", { sizes: '(min-width: 900px) 560px, 92vw' })}</div>
 </div></section>
 ${path}
-<section class="band"><div class="wrap"><h2>Open roles by store</h2><ul class="roles">${locations.filter((l) => l.status !== 'future').map(role).join('\n')}</ul>
+<section class="band"><div class="wrap"><h2>Careers by store</h2><ul class="roles">${locations.filter((l) => l.status !== 'future').map(role).join('\n')}</ul>
 <p class="notice">When you arrive for your interview, please ask for a manager.</p></div></section>`;
 }
 

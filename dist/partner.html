@@ -55,11 +55,11 @@
     <p class="field-error" id="type-error" hidden></p>
   </fieldset>
   <div id="details" hidden>
-    <div class="explainer" data-type="fundraiser" hidden><h3>Fundraiser / Spirit Night</h3><p>Raise money for a school, team, church or nonprofit.</p><p><mark class="fill">[FILL IN: approved details for Fundraiser / Spirit Night: how fundraisers work, lead time and the share given back]</mark></p><p><mark class="fill">[FILL IN: confirm whether to link the Dave's fundraiser platform, daveshotchicken.force4good.com]</mark></p></div>
-    <div class="explainer" data-type="catering" hidden><h3>Catering &amp; Large Orders</h3><p>Feed an office, a team or a big event.</p><p><mark class="fill">[FILL IN: approved details for Catering &amp; Large Orders: catering minimums, lead time and delivery area]</mark></p></div>
-    <div class="explainer" data-type="sponsorship" hidden><h3>Community / School / Athletics / NIL Sponsorship or Donation</h3><p>Schools, athletics, NIL athletes, nonprofits and community events.</p><p><mark class="fill">[FILL IN: approved details for Community / School / Athletics / NIL Sponsorship or Donation: what you sponsor or donate, and lead time]</mark></p></div>
-    <div class="explainer" data-type="real_estate" hidden><h3>Real Estate &amp; Site Opportunities</h3><p>Show us a site for a future Kansas restaurant.</p><p><mark class="fill">[FILL IN: approved details for Real Estate &amp; Site Opportunities: site criteria you want to share publicly]</mark></p></div>
-    <div class="explainer" data-type="creator" hidden><h3>Local Creator / Brand Collab</h3><p>Make something together with a local store.</p><p><mark class="fill">[FILL IN: approved details for Local Creator / Brand Collab: what you look for in a collab]</mark></p></div>
+    <div class="explainer" data-type="fundraiser" hidden><h3>Fundraiser / Spirit Night</h3><p>Raise money for a school, team, church or nonprofit.</p></div>
+    <div class="explainer" data-type="catering" hidden><h3>Catering &amp; Large Orders</h3><p>Feed an office, a team or a big event.</p></div>
+    <div class="explainer" data-type="sponsorship" hidden><h3>Community / School / Athletics / NIL Sponsorship or Donation</h3><p>Schools, athletics, NIL athletes, nonprofits and community events.</p></div>
+    <div class="explainer" data-type="real_estate" hidden><h3>Real Estate &amp; Site Opportunities</h3><p>Show us a site for a future Kansas restaurant.</p></div>
+    <div class="explainer" data-type="creator" hidden><h3>Local Creator / Brand Collab</h3><p>Make something together with a local store.</p></div>
     <div class="explainer" data-type="other" hidden><h3>Other / Media</h3><p>Media requests, or anything that doesn't fit above.</p></div>
     <fieldset class="step"><legend><h2>3. Your details</h2></legend>
       <div class="fields">
@@ -74,7 +74,7 @@
 <div class="field" data-field="preferred_date"><label for="f7-preferred_date"><span class="label-text">Preferred date</span></label><input id="f7-preferred_date" name="preferred_date" aria-describedby="f7-preferred_date-error" type="date" maxlength="300"><p class="field-error" id="f7-preferred_date-error" hidden></p></div>
 <div class="field" data-field="backup_date"><label for="f8-backup_date"><span class="label-text">Backup date</span></label><input id="f8-backup_date" name="backup_date" aria-describedby="f8-backup_date-error" type="date" maxlength="300"><p class="field-error" id="f8-backup_date-error" hidden></p></div>
 <div class="field" data-field="estimated_supporters"><label for="f9-estimated_supporters"><span class="label-text">Estimated supporters</span></label><input id="f9-estimated_supporters" name="estimated_supporters" aria-describedby="f9-estimated_supporters-error" type="number" min="0" inputmode="numeric"><p class="field-error" id="f9-estimated_supporters-error" hidden></p></div>
-<div class="field"><span class="label">Fundraiser format</span><mark class="fill">[FILL IN: fundraiser formats offered]</mark></div>
+
 <div class="field full" data-field="notes"><label for="f10-notes"><span class="label-text">Anything else we should know?</span></label><textarea id="f10-notes" name="notes" aria-describedby="f10-notes-error" rows="4" maxlength="4000"></textarea><p class="field-error" id="f10-notes-error" hidden></p></div></div></fieldset>
     <fieldset class="step type-fields" data-type="catering" data-name-label="Name" data-org-label="Organization" hidden disabled><legend><h2>4. About your request</h2></legend><div class="fields"><div class="field" data-field="event_date"><label for="f11-event_date"><span class="label-text">Event date</span><span class="req"> (required)</span></label><input id="f11-event_date" name="event_date" required aria-describedby="f11-event_date-error" type="date" maxlength="300"><p class="field-error" id="f11-event_date-error" hidden></p></div>
 <div class="field" data-field="event_time"><label for="f12-event_time"><span class="label-text">Event time</span></label><input id="f12-event_time" name="event_time" aria-describedby="f12-event_time-error" type="time" maxlength="300"><p class="field-error" id="f12-event_time-error" hidden></p></div>
@@ -110,7 +110,7 @@
 <p class="small">We use what you send only to answer you. See our <a href="/privacy">privacy policy</a>.</p>
   </div>
 </form>
-<div class="thanks" id="thanks" tabindex="-1" hidden><h2>Thanks!</h2><p id="thanks-text"></p><p>We'll get back to you within <mark class="fill">[FILL IN: response time]</mark>.</p><p>Your inquiry ID is <strong id="thanks-id"></strong>.</p><p id="thanks-test" class="notice" hidden>This is the test site, so the request was saved but no email was sent.</p><a class="btn quiet" href="/">Back to home</a></div>
+<div class="thanks" id="thanks" tabindex="-1" hidden><h2>Thanks!</h2><p id="thanks-text"></p><p>We'll get back to you soon.</p><p>Your inquiry ID is <strong id="thanks-id"></strong>.</p><p id="thanks-test" class="notice" hidden>This is the test site, so the request was saved but no email was sent.</p><a class="btn quiet" href="/">Back to home</a></div>
 </div></section>
 </main>
 <footer class="bottom">
@@ -137,7 +137,7 @@
   </div>
   <div class="wrap legal">
     <p>DHC of Kansas is an independently owned and operated Dave's Hot Chicken franchisee.</p>
-    <p><mark class="fill">[FILL IN: any required franchisor disclaimer or approval]</mark></p>
+    
   </div>
 </footer>
 
