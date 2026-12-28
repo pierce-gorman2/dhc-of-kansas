@@ -171,7 +171,7 @@ const clock = (t) => { const [h, m] = t.split(':').map(Number); return `${h % 12
 function storePage(l) {
   const open = l.status === 'open';
   const people = team.filter((t) => t.location === l.id);
-  const hours = l.hours.length ? `<ul class="hours">${l.hours.map((h) => `<li><span>${h.days.length > 1 ? `${h.days[0]} to ${h.days.at(-1)}` : h.days[0]}</span><span>${clock(h.opens)} to ${clock(h.closes)}</span></li>`).join('')}</ul>` : fill(`${l.name} hours`);
+  const hours = l.hours.length ? `<ul class="hours">${l.hours.map((h) => `<li><span>${h.days.length > 1 ? `${h.days[0]} ${h.days.length === 2 ? 'and' : 'to'} ${h.days.at(-1)}` : h.days[0]}</span><span>${clock(h.opens)} to ${clock(h.closes)}</span></li>`).join('')}</ul>` : fill(`${l.name} hours`);
   const phone = l.phone ? `<a href="tel:${l.phone.replace(/[^\d+]/g, '')}" ${eventAttrs('call_click', { loc: l.id })}>${esc(l.phone)}</a>` : fill(`${l.name} phone number`);
   const order = l.order_url ? `<a class="btn" href="${esc(l.order_url)}" target="_blank" rel="noopener" ${eventAttrs('order_online_click', { loc: l.id })}>Order Online</a>` : fill(`${l.name} online ordering link`);
   const row = (label, content) => (content ? `<div><dt>${label}</dt><dd>${content}</dd></div>` : '');
@@ -309,7 +309,7 @@ const contactPage = () => `${head('Contact us', 'Questions, feedback or a story 
 function careers() {
   const path = site.show_placeholders ? `<section class="band dark"><div class="wrap"><h2>A path up</h2><ol class="path"><li>Team Member</li><li>Shift Lead</li><li>Assistant General Manager</li><li>General Manager</li><li>And beyond</li></ol><p>${fill('confirm the career path you want shown')}</p></div></section>` : '';
   const role = (l) => {
-    const apply = l.apply_url ? `<a class="btn" href="${esc(l.apply_url)}" target="_blank" rel="noopener" ${eventAttrs('careers_click', { loc: l.id, at: 'apply' })}>Apply at ${esc(l.name)}</a>` : fill(`${l.name} Apply link (Indeed or Harri)`);
+    const apply = l.apply_url ? `<a class="btn" href="${esc(l.apply_url)}" target="_blank" rel="noopener" ${eventAttrs('careers_click', { loc: l.id, at: 'apply' })} aria-label="Apply at ${esc(l.name)}">Apply</a>` : fill(`${l.name} Apply link (Indeed or Harri)`);
     return `<li id="${l.id}"><div><h3>${esc(l.name)}</h3><p>${esc(fullAddress(l) || `${l.city}, Kansas`)}</p></div>${badge(l)}<div>${apply || '<a class="text-link" href="/contact">Ask us about jobs</a>'}</div></li>`;
   };
   return `${head('Grow with us', 'Every restaurant we open is a place where team members can grow, take on leadership and build toward their own goals.')}
