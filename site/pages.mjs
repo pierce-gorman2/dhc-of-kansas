@@ -86,7 +86,7 @@ function home() {
 // ---------------------------------------------------------------- Our Story
 function story() {
   const steps = [
-    ['', 'year the first Little Caesars opened', 'Our grandparents move from Michigan to San Antonio with four kids to open a Little Caesars.'],
+    ['', 'year the first Little Caesars opened', 'Lee and Kathy Hotchkiss move from Michigan to San Antonio with four kids to open a Little Caesars.'],
     ['', 'year Jason and John started', 'Jason and John Hotchkiss begin in the restaurant industry as teenagers.'],
     ['2021', '', "Paul Gorman joins the group to help drive growth with Dave's Hot Chicken."],
     ['2025', '', 'Pierce Gorman moves to Kansas to develop and operate the DHC of Kansas restaurants.'],
@@ -101,7 +101,7 @@ function story() {
   <div class="wrap split">
     <div class="prose">
       <h2>Family roots</h2>
-      <p>Our family has been in franchising for more than 40 years. It started when our grandparents moved from Michigan to San Antonio with four kids to open a Little Caesars.</p>
+      <p>Our family has been in franchising for more than 40 years. It started when Lee and Kathy Hotchkiss moved from Michigan to San Antonio with four kids and opened 43 Little Caesars.</p>
       <p>Three generations later, we're still doing what they started: building great restaurants and investing in the people who run them.</p>
     </div>
     <div class="landscape">${photo('dining-room', "Dining room of a Dave's Hot Chicken with bright murals on the walls", { sizes: '(min-width: 900px) 560px, 92vw' })}</div>
