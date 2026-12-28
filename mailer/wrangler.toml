@@ -1,0 +1,11 @@
+# A small private Cloudflare Worker that sends the website's form emails.
+# It has no web address of its own. Only the website can call it.
+name = "dhc-mailer"
+main = "worker.mjs"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+
+[[send_email]]
+name = "EMAIL"
+allowed_sender_addresses = ["website@dhcofkansas.com"]

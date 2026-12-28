@@ -1,4 +1,4 @@
-// Receives the partner and contact forms: check, save to the database, then send to Google.
+// Receives the partner and contact forms: check, save to the database, then email it.
 import { locations, partner, site } from './data.mjs'; // written by build.mjs
 
 export const CONTACT_TOPICS = ['General question', 'Guest feedback', 'Media inquiry', 'Vendor', 'Other'];
@@ -17,11 +17,17 @@ const CONTACT = [
   { name: 'email', type: 'email', required: true }, { name: 'phone', type: 'tel' }, { name: 'message', type: 'textarea', required: true },
 ];
 
-/** The columns of the Google Sheet, in order. New form fields are added at the end by themselves. */
-export const COLUMNS = [...new Set([
-  'inquiry_id', 'submitted_at', 'status', 'location_id', 'location_name', 'inquiry_type', 'name', 'organization', 'email', 'phone', 'contact_method',
-  ...partner.types.flatMap((t) => t.fields.map((f) => f.name)), 'topic', 'message', ...SOURCE, 'device', 'follow_up_notes',
-])];
+/** Names shown in the email, in order. Form questions use the label people saw. */
+const LABELS = Object.fromEntries([
+  ['inquiry_id', 'Inquiry ID'], ['submitted_at', 'Sent (Central time)'], ['location_name', 'Location'], ['type_label', 'Request'],
+  ['name', 'Name'], ['organization', 'Organization'], ['email', 'Email'], ['phone', 'Phone'], ['contact_method', 'Best way to reach them'],
+  ...partner.types.flatMap((t) => t.fields.map((f) => [f.name, f.label])), ['message', 'Message'],
+]);
+const SOURCE_LABELS = { landing_page: 'First page they saw', referrer: 'Came from', utm_source: 'Source tag', utm_medium: 'Medium tag', utm_campaign: 'Campaign tag', utm_content: 'Content tag', utm_term: 'Term tag', device: 'Device' };
+export function emailText(row) {
+  const lines = (labels) => Object.entries(labels).filter(([k]) => row[k]).map(([k, label]) => `${label}: ${row[k]}`).join('\n');
+  return `${lines(LABELS)}\n\nHow they found you\n${lines(SOURCE_LABELS)}\n\nReply to this email to answer ${row.name}.`;
+}
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
 
@@ -79,17 +85,15 @@ async function humanCheck(request, env, token) {
   return (await res.json()).success === true;
 }
 
-/** Sends one saved request to the Google Sheet script. It stays marked unsent until Google confirms. */
+/** Emails one saved request through the private mailer. It stays marked unsent until the mailer confirms. */
 async function deliver(env, lead) {
   const db = env.LEADS_DB;
   await db.prepare('UPDATE leads SET tries = tries + 1 WHERE id = ?').bind(lead.id).run();
   try {
-    const res = await fetch(env.LEADS_WEBHOOK_URL, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ secret: env.LEADS_WEBHOOK_SECRET, columns: COLUMNS, row: { inquiry_id: inquiryId(lead.year, lead.id), ...JSON.parse(lead.data) }, to: JSON.parse(lead.notify), subject: lead.subject }),
-    });
+    const row = { inquiry_id: inquiryId(lead.year, lead.id), ...JSON.parse(lead.data) };
+    const res = await env.MAILER.fetch('https://mailer/', { method: 'POST', body: JSON.stringify({ to: JSON.parse(lead.notify), replyTo: row.email, subject: lead.subject, text: emailText(row) }) });
     const out = await res.json();
-    if (!out.ok) throw new Error(out.error || 'Google did not confirm');
+    if (!out.ok) throw new Error(out.error || 'The email was not confirmed');
     await db.prepare("UPDATE leads SET sent = 1, last_error = '' WHERE id = ?").bind(lead.id).run();
   } catch (e) {
     console.error('Lead not delivered yet', lead.id, e.message);
@@ -113,7 +117,7 @@ export async function handleLead(form, { request, env, waitUntil }) {
     if (!input || typeof input !== 'object' || Array.isArray(input)) return json({ error: 'That request could not be read. Please try again.' }, 400);
 
     const test = env.LEADS_TEST_MODE === '1';
-    const connected = Boolean(env.LEADS_WEBHOOK_URL && env.LEADS_WEBHOOK_SECRET);
+    const connected = Boolean(env.MAILER);
     // On the real site, never accept a request that nobody would be told about.
     if (!env.LEADS_DB || (!connected && !test)) return json({ error: `This form is not connected yet. ${FALLBACK}` }, 503);
 
@@ -137,7 +141,7 @@ export async function handleLead(form, { request, env, waitUntil }) {
     const now = new Date();
     const submitted = central(now);
     const source = Object.fromEntries(SOURCE.map((k) => [k, typeof input[k] === 'string' ? input[k].slice(0, 500) : '']));
-    const data = { submitted_at: submitted, status: 'New', location_id: location.id, location_name: location.name, inquiry_type: type ? type.id : 'contact', ...values, ...source, device: ['mobile', 'tablet', 'desktop'].includes(input.device_type) ? input.device_type : '' };
+    const data = { submitted_at: submitted, status: 'New', location_id: location.id, location_name: location.name, inquiry_type: type ? type.id : 'contact', type_label: typeLabel, ...values, ...source, device: ['mobile', 'tablet', 'desktop'].includes(input.device_type) ? input.device_type : '' };
     const subject = (type ? `[Partner] ${type.label} – ${location.name} – ${values.organization}` : `[Contact] ${values.topic} – ${location.name} – ${values.name}`).replace(/\s+/g, ' ').slice(0, 200);
     const lead = await env.LEADS_DB.prepare(
       `INSERT INTO leads (submission_key, form, year, data, notify, subject, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)

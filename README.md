@@ -80,33 +80,31 @@ A request goes to the first of these that is filled in:
 
 Each is a list, like `["a@example.com", "b@example.com"]`. **These files are public while the GitHub repository is public**, so make the repository private before adding addresses you don't want seen.
 
-## Connect the Google Sheet
+## How form emails work
 
-Until this is done, the live site's forms show an error with your email address instead of taking requests nobody would see. The preview link accepts tests and says no email was sent.
+Every partner and contact request is saved in a Cloudflare database (`dhc-leads`), then emailed from `website@dhcofkansas.com`. Reply to the email and it goes to the person who wrote in. A small private Worker in `mailer/` sends the emails. It is free for addresses you have verified.
 
-1. In Google Drive, make a new Sheet named **DHC Website Leads**.
-2. In the Sheet, open **Extensions > Apps Script**. Delete what is there, paste in all of `google/leads-script.gs`, and save.
-3. Choose `setup` in the toolbar and click **Run**. Approve the permissions. The log at the bottom shows your secret.
-4. Click **Deploy > New deployment**, choose **Web app**, set "Execute as" to **Me** and "Who has access" to **Anyone**, then **Deploy**. Copy the web app address. The script refuses anything without your secret.
-5. In the website folder, run each of these and paste the matching value when asked:
+**Before adding a new email address** to the routing settings, verify it. Run this, then have that person click the link Cloudflare emails them:
 
 ```bash
-npx wrangler pages secret put LEADS_WEBHOOK_URL --project-name dhc-of-kansas --env production
+npx wrangler email routing addresses create new.person@example.com
 ```
 
-```bash
-npx wrangler pages secret put LEADS_WEBHOOK_SECRET --project-name dhc-of-kansas --env production
-```
+An address that isn't verified gets nothing.
 
-6. Publish again so the change takes effect, then send yourself a test from the live form.
-
-If you change the script later, use **Deploy > Manage deployments > Edit > New version** so the address stays the same. To email a short "we got it" note to people who write in, set `SEND_CONFIRMATION` to `true` in the script. Google limits how many emails a script can send each day, so check the limit for your account if you get a lot of requests.
-
-**Nothing gets lost:** every request is saved in a Cloudflare database (`dhc-leads`) before it goes to Google. If Google is down, it is retried when the next request comes in. To see any that are waiting:
+**Nothing gets lost:** if an email fails, the request stays saved and is tried again when the next request comes in. To see any that are waiting:
 
 ```bash
 npx wrangler d1 execute dhc-leads --remote --env production --command "SELECT id, created_at, subject, last_error FROM leads WHERE sent = 0"
 ```
+
+To download every request as a file:
+
+```bash
+npx wrangler d1 export dhc-leads --remote --env production --table leads --output leads.sql
+```
+
+If you change anything in `mailer/`, publish it with `npx wrangler deploy --config mailer/wrangler.toml`.
 
 ### Spam protection
 
@@ -148,11 +146,11 @@ The import file was built by hand and has not been tested in a Tag Manager accou
 
 ### How a lead gets its source
 
-Each form row uses the tags or website that brought the person in on **this visit**. If they came directly, it uses their **first visit** in the last 90 days.
+Each form email uses the tags or website that brought the person in on **this visit**. If they came directly, it uses their **first visit** in the last 90 days.
 
 ## Reading your results
 
-**The Google Sheet is your lead list.** Add a filter (**Data > Create a filter**) and use `location_name`, `inquiry_type`, `utm_source` or `status`. Move `status` from New to Contacted, Booked or Declined, and use `follow_up_notes` for yourself. You can reorder columns, but don't rename the headers.
+**Your inbox is your lead list.** Each email subject has the type, store and organization, like `[Partner] Catering – East Wichita – Example School`, so you can search or filter by any of them. The bottom of each email shows how the person found you.
 
 **GA4 shows the bigger picture.** In **Explore**, make a free-form report named **Website Leads**:
 
@@ -165,7 +163,7 @@ Each form row uses the tags or website that brought the person in on **this visi
 | Which pages bring people in? | Landing page | Sessions |
 | Careers and order clicks by store | `location_id`, filtered to those events | Event count |
 
-Conversion rate is submits divided by starts. GA4 can take a day or two to show new data. The Sheet is right away.
+Conversion rate is submits divided by starts. GA4 can take a day or two to show new data. Emails arrive right away.
 
 ## Links for flyers and posts
 

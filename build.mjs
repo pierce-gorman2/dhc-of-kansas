@@ -33,7 +33,6 @@ writeFileSync(at(`${dist}robots.txt`), `User-agent: *\nDisallow: /shops\nDisallo
 const extra = [
   ['Google Tag Manager container ID (`gtm_id`) and GA4 measurement ID', 'Tracking, see README'],
   ['Google Search Console verification', 'README'],
-  ['Google Sheet and script address (`LEADS_WEBHOOK_URL`, `LEADS_WEBHOOK_SECRET`)', 'Forms, see README'],
   ['Cloudflare Turnstile site key and secret', 'Forms, see README'],
   ['Email addresses per store and per request type (all go to the default address for now)', 'Forms, see README'],
   ['Map coordinates (`lat`, `lng`) for open stores', 'Search results data'],

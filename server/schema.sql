@@ -1,4 +1,4 @@
--- Every form request is saved here first, then sent to the Google Sheet.
+-- Every form request is saved here first, then emailed.
 CREATE TABLE IF NOT EXISTS leads (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   submission_key TEXT NOT NULL UNIQUE,

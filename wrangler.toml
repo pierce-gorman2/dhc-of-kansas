@@ -4,7 +4,7 @@ name = "dhc-of-kansas"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-11-01"
 
-# Lets the forms be tried on a preview link before Google is connected.
+# Lets the forms be tried on a preview link without sending email.
 # Never add this to production.
 [env.preview.vars]
 LEADS_TEST_MODE = "1"
@@ -37,3 +37,8 @@ database_id = "2f83bef1-0ae9-443b-a702-f5dd343a6920"
 [[env.production.r2_buckets]]
 binding = "SHOPS_PHOTOS"
 bucket_name = "mystery-shops"
+
+# The private Worker in mailer/ that emails new requests.
+[[env.production.services]]
+binding = "MAILER"
+service = "dhc-mailer"

@@ -3,16 +3,16 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
-import { COLUMNS, handleLead, route } from '../server/leads.mjs';
+import { handleLead, route } from '../server/leads.mjs';
 
 const SITE = 'https://dhcofkansas.com';
-function setup({ google = async () => Response.json({ ok: true }), env: extra } = {}) {
+function setup({ mailer = async () => Response.json({ ok: true }), env: extra } = {}) {
   const sql = new DatabaseSync(':memory:');
   sql.exec(readFileSync(new URL('../server/schema.sql', import.meta.url), 'utf8'));
   const prepare = (q) => { let a = []; const s = { bind(...v) { a = v; return s; }, run: async () => sql.prepare(q).run(...a), all: async () => ({ results: sql.prepare(q).all(...a) }), first: async () => sql.prepare(q).get(...a) ?? null }; return s; };
-  const env = { LEADS_DB: { prepare }, LEADS_WEBHOOK_URL: 'https://google.test/hook', LEADS_WEBHOOK_SECRET: 's', ...extra };
+  const env = { LEADS_DB: { prepare }, ...extra };
   const calls = [];
-  globalThis.fetch = async (url, init) => { calls.push({ url: String(url), body: init.body instanceof URLSearchParams ? init.body : JSON.parse(init.body) }); return google(calls.length); };
+  if (!('MAILER' in env)) env.MAILER = { fetch: async (url, init) => { calls.push({ body: JSON.parse(init.body) }); return mailer(calls.length); } };
   const send = async (form, data, { origin = SITE, ip = '1.1.1.1' } = {}) => {
     const later = [];
     const res = await handleLead(form, { env, waitUntil: (p) => later.push(p), request: new Request(`${SITE}/api/${form}`, { method: 'POST', headers: { Origin: origin, 'CF-Connecting-IP': ip }, body: JSON.stringify(data) }) });
@@ -23,7 +23,7 @@ function setup({ google = async () => Response.json({ ok: true }), env: extra } 
 }
 const lead = (more = {}) => ({ submission_key: randomUUID(), location_id: '1516', inquiry_type: 'fundraiser', name: 'Test Person', organization: 'Test School', email: 'test@example.com', organization_type: 'College', utm_source: 'flyer', utm_medium: 'qr', page_url: `${SITE}/partner?location=1516`, device_type: 'mobile', ...more });
 
-test('a partner request is saved, sent to Google and given an ID', async () => {
+test('a partner request is saved, emailed and given an ID', async () => {
   const t = setup();
   const out = await t.send('partner', lead());
   assert.equal(out.status, 200);
@@ -31,16 +31,15 @@ test('a partner request is saved, sent to Google and given an ID', async () => {
   const { body } = t.calls[0];
   assert.equal(body.subject, '[Partner] Fundraiser / Spirit Night – East Wichita – Test School');
   assert.deepEqual(body.to, ['pierce@lcpsa.net']);
-  assert.equal(body.row.utm_source, 'flyer');
-  assert.equal(body.row.device, 'mobile');
-  assert.equal(body.row.status, 'New');
-  assert.match(body.row.submitted_at, /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/);
-  for (const k of Object.keys(body.row)) assert.ok(COLUMNS.includes(k), `${k} has a column`);
+  assert.equal(body.replyTo, 'test@example.com');
+  for (const line of ['Request: Fundraiser / Spirit Night', 'Location: East Wichita', 'Name: Test Person', 'Organization type: College', 'Source tag: flyer', 'Device: mobile']) assert.ok(body.text.includes(line), line);
+  assert.match(body.text, /Sent \(Central time\): \d{4}-\d\d-\d\d \d\d:\d\d:\d\d/);
+  assert.ok(!body.text.includes('undefined'));
   assert.equal(t.rows()[0].sent, 1);
 });
 
-test('if Google is down, the request is kept and sent with the next one', async () => {
-  const t = setup({ google: async (n) => (n === 1 ? new Response('oops', { status: 500 }) : Response.json({ ok: true })) });
+test('if email is down, the request is kept and sent with the next one', async () => {
+  const t = setup({ mailer: async (n) => (n === 1 ? new Response('oops', { status: 500 }) : Response.json({ ok: true })) });
   assert.equal((await t.send('partner', lead())).status, 200);
   assert.equal(t.rows()[0].sent, 0);
   await t.send('partner', lead());
@@ -56,12 +55,12 @@ test('sending the same request twice saves it once', async () => {
   assert.equal(t.rows().length, 1);
 });
 
-test('the real site refuses requests until Google is connected; the preview marks them as tests', async () => {
-  const live = setup({ env: { LEADS_WEBHOOK_URL: '' } });
+test('the real site refuses requests until email is connected; the preview marks them as tests', async () => {
+  const live = setup({ env: { MAILER: undefined } });
   const out = await live.send('partner', lead());
   assert.equal(out.status, 503);
   assert.match(out.error, /email/);
-  const preview = setup({ env: { LEADS_WEBHOOK_URL: '', LEADS_TEST_MODE: '1' } });
+  const preview = setup({ env: { MAILER: undefined, LEADS_TEST_MODE: '1' } });
   assert.equal((await preview.send('partner', lead())).test, true);
   assert.equal(preview.rows().length, 1);
 });
