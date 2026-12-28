@@ -5,8 +5,8 @@ const BORDERS = 'M646,489L642,455L642,444L643,413L644,386L642,384L642,384L666,38
 
 // Dots sit on the real spots. Kansas uses Wichita. bend is where each arrow curves toward.
 const STOPS = [
-  { name: 'Detroit', at: [713, 207], label: [738, 198, 'start'], text: 'Lee and Kathy Hotchkiss set out from Detroit, Michigan with four kids.' },
-  { name: 'San Antonio', at: [449, 516], bend: [668, 430], label: [474, 548, 'start'], text: 'In San Antonio, Texas, they opened 43 Little Caesars.' },
+  { name: 'Detroit', at: [713, 207], label: [738, 198, 'start'], text: 'In 1984, Lee and Kathy Hotchkiss set out from Detroit, Michigan with four kids.' },
+  { name: 'San Antonio', at: [449, 516], bend: [668, 430], label: [474, 548, 'start'], text: 'From 1984 to now, the Hotchkiss family has opened up 43 Little Caesars in San Antonio, Texas.' },
   { name: 'Kansas', at: [474, 328], bend: [372, 420], label: [474, 294, 'middle'], text: "In 2025, Pierce moved to develop and operate the Dave's Hot Chicken market in Kansas." },
 ];
 
